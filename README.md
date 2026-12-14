@@ -1,6 +1,6 @@
 # Ben — Financial Concierge & Coach
 
-Ben's personal website. The layout is inspired by lifehappens.org (textured paper, swirls, highlighter headlines, pill buttons) in Ben's brand colors: navy `#142845`, slate `#294967`, gold `#D1AE6E` and cream `#F7F5F0`. Life insurance is positioned as **living insurance**, with a dedicated living benefits section. It adds sales features: a two-step quote form, Ben's life insurance needs worksheet and a retirement income gap calculator (both printable, and the life result feeds into the quote), urgency messaging, CTAs throughout and a sticky Call / Quote bar on phones.
+Ben's personal website. The layout is inspired by lifehappens.org (textured paper, swirls, highlighter headlines, pill buttons) in Ben's brand colors: navy `#142845`, slate `#294967`, gold `#D1AE6E` and cream `#F7F5F0`. Life insurance is positioned as **living insurance**, with a dedicated living benefits section. It adds sales features: a two-step quote form, Ben's life insurance needs worksheet and a retirement income gap calculator (both printable, and the life result feeds into the quote), Ben's mission quote, CTAs throughout and a sticky Call / Quote bar on phones.
 
 Static website (HTML/CSS/JS, no build step). Primary focus: **life insurance** and **group health benefits**, with a quote request form that emails leads to `Bpryb718@outlook.com`.
 
@@ -11,7 +11,9 @@ Static website (HTML/CSS/JS, no build step). Primary focus: **life insurance** a
 | `index.html` | The whole site (hero + quote form, life insurance, group benefits, about, MDRT resources, FAQ) |
 | `styles.css` | Styling |
 | `script.js` | Phone number setting, mobile menu, quote form submission |
-| `calculators.js` | Ben's two calculators: life insurance needs worksheet and retirement income gap. Includes the tabs, live totals and Print / Save PDF worksheets. Nothing entered is stored or sent. |
+| `life-insurance-calculator.html` | Ben's life insurance needs worksheet (own page, linked from the home page) |
+| `retirement-calculator.html` | Retirement income gap calculator (own page) |
+| `calculators.js` | Ben's two calculators: life insurance needs worksheet and retirement income gap. Includes the live totals and Print / Save PDF worksheets. Nothing entered is stored or sent. |
 | `chatbot.js` | Chat assistant: explains coverage types and living benefits, and walks visitors through the life insurance worksheet or a quote request (sent through the same quote form). Edit `TOPICS` to change its answers. |
 | `thank-you.html` | Page shown after a quote request is sent |
 | `assets/img/` | Headshot and optional photos (see below) |
@@ -50,3 +52,5 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000.
+
+> The header and footer are copied in `index.html`, `life-insurance-calculator.html` and `retirement-calculator.html` (no build step). If you change one, change all three.

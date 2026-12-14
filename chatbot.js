@@ -133,6 +133,7 @@
 
   // ---------- guided flows ----------
   let flow = null; // { type, step, data }
+  let lastCalc = null; // { result, url } from the chat's coverage estimate
 
   const parseMoney = (t) => {
     const m = String(t).toLowerCase().replace(/[$,\s]/g, "").match(/^(\d+(?:\.\d+)?)(k|m|mil|million|thousand)?$/);
@@ -172,19 +173,21 @@
     flow.step++;
     if (flow.step < CALC_STEPS.length) { botSay([CALC_STEPS[flow.step][2]]); return; }
 
-    // Fill the on-page calculator so both stay in sync
+    // Same formula as Ben's worksheet (life-insurance-calculator.html)
     const d = flow.data;
-    window.BenCalc.setLife({
-      income: d.income, years: d.years, mortgage: d.mortgage, debts: d.debts,
-      finalExpenses: d.finalExpenses, other: 0, education: d.children ? 100000 : 0,
-      children: d.children, assets: d.have, insurance: 0,
-    });
-    window.BenCalc.showTab("life");
-    const result = window.BenCalc.lifeResult();
+    const edu = d.children ? 100000 : 0;
+    const need = Math.max(0, d.income * d.years + d.mortgage + d.debts + d.finalExpenses + edu * d.children - d.have);
+    lastCalc = {
+      result: fmt(need),
+      url: "life-insurance-calculator.html?" + new URLSearchParams({
+        income: d.income, years: d.years, mortgage: d.mortgage, debts: d.debts,
+        finalExpenses: d.finalExpenses, education: edu, children: d.children, assets: d.have,
+      }).toString(),
+    };
     flow = null;
     botSay(
-      [`Your estimated need is about <b>${result}</b>.`, "This is an educational estimate, not a recommendation. Ben can fine-tune it for your family and find the best price."],
-      [["Get a quote for this amount", "quote-calc"], ["Show me the worksheet", "show-calc"], ["Main menu", "menu"]]
+      [`Your estimated need is about <b>${lastCalc.result}</b>.`, "This is an educational estimate, not a recommendation. Ben can fine-tune it for your family and find the best price."],
+      [["Get a quote for this amount", "quote-calc"], ["Open the full worksheet", "show-calc"], ["Main menu", "menu"]]
     );
   }
 
@@ -251,16 +254,14 @@
       case "quote-ltc": return startQuote("Long-Term Care");
       case "quote-family": return startQuote("Life Insurance for my family");
       case "quote-calc":
-        document.getElementById("estimate-field").value = window.BenCalc.lifeResult();
+        if (lastCalc) document.getElementById("estimate-field").value = lastCalc.result;
         return startQuote("Life Insurance for my family");
       case "show-calc":
-        window.BenCalc.showTab("life");
-        document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
-        return botSay(["I've filled in Ben's worksheet with your answers. Add anything I skipped, like other expenses, and you can print it or save it as a PDF."], [["Get a quote for this amount", "quote-calc"], ["Main menu", "menu"]]);
+        location.href = lastCalc ? lastCalc.url : "life-insurance-calculator.html";
+        return;
       case "show-retire":
-        window.BenCalc.showTab("retire");
-        document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
-        return botSay(["I've opened the retirement income gap calculator. Enter what you expect to spend each year, your outside income and your savings."], [["Talk to Ben about retirement income", "quote-ltc"], ["Main menu", "menu"]]);
+        location.href = "retirement-calculator.html";
+        return;
       case "send": return flow && flow.type === "quote" && flow.step === 4 ? sendQuote() : startQuote();
       default: {
         const t = TOPICS[action] || TOPICS.menu;
