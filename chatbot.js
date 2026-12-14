@@ -16,6 +16,7 @@
     ["Group benefits for my business", "group"],
     ["Long-term care", "ltc"],
     ["Estimate my coverage", "calc"],
+    ["Retirement income gap", "retire"],
     ["Get a free quote", "quote"],
   ];
 
@@ -79,13 +80,21 @@
       ],
       next: [["Get a final expense quote", "quote-family"], ["Main menu", "menu"]],
     },
+    retire: {
+      text: [
+        "A good first question for retirement is how much of your spending will depend on your savings and investments, versus Social Security, pensions and other income.",
+        "Ben's <b>retirement income gap calculator</b> shows your yearly gap and how much of your spending relies on your portfolio. Ben can also talk you through options for guaranteed retirement income.",
+      ],
+      next: [["Open the retirement calculator", "show-retire"], ["Long-term care", "ltc"], ["Main menu", "menu"]],
+    },
     menu: { text: ["What else can I help with?"], next: MAIN_MENU },
   };
 
   const KEYWORDS = [
     [/final expense|funeral|burial|older|senior|health (issue|problem|condition)s?|guarantee/i, "final"],
     [/quote|price|cost|rate|apply|sign ?up|buy/i, "quote"],
-    [/how much|calculat|estimate|coverage amount/i, "calc"],
+    [/retire|pension|social security|income gap|portfolio|withdraw|401|ira\b/i, "retire"],
+    [/how much|calculat|estimate|coverage amount|worksheet/i, "calc"],
     [/long[- ]?term|ltc|nursing|care/i, "ltc"],
     [/never use|return of premium|money back|get (my )?premiums? back|waste/i, "rop"],
     [/living|critical|chronic|terminal|accelerat|illness|cancer|stroke|heart/i, "living"],
@@ -135,23 +144,28 @@
   };
   const fmt = (n) => "$" + Math.round(n).toLocaleString("en-US");
 
+  // Mirrors Ben's life insurance worksheet (the on-page calculator)
   const CALC_STEPS = [
-    ["income", "c-income", "What's your annual income? (e.g. 75,000 or 75k)"],
-    ["years", "c-years", "How many years would your family need that income replaced? Many people choose until the kids are grown, often 10 to 20 years."],
-    ["debt", "c-debt", "Roughly how much do you owe on your mortgage and other debts? (Type 0 if none.)"],
-    ["edu", "c-edu", "Any future goals to fund, like college? Enter a total amount, or 0."],
-    ["have", "c-have", "Finally, how much existing life insurance and savings do you have? (0 is fine.)"],
+    ["income", "money", "What's your annual income? (e.g. 75,000 or 75k)"],
+    ["years", "years", "How many years of income should your family have? Ben's worksheet suggests 3 to 7 years."],
+    ["mortgage", "money", "What's left on your mortgage? (Type 0 if none.)"],
+    ["debts", "money", "Any other debts, like car loans, student loans or credit cards? (0 is fine.)"],
+    ["finalExpenses", "money", "What would you set aside for final expenses? These typically run $10,000 to $15,000."],
+    ["children", "count", "How many children would you like to help through college? (0 is fine.) I'll use about $100,000 each for a public university."],
+    ["have", "money", "Last one: how much do you have in savings plus any existing life insurance? (0 is fine.)"],
   ];
 
   function startCalc() {
     flow = { type: "calc", step: 0, data: {} };
-    botSay(["Let's get a quick ballpark. I'll ask 5 short questions.", CALC_STEPS[0][2]]);
+    botSay([`Let's run Ben's life insurance worksheet. I'll ask ${CALC_STEPS.length} short questions.`, CALC_STEPS[0][2]]);
   }
   function calcAnswer(text) {
-    const [key, , ] = CALC_STEPS[flow.step];
-    let val = key === "years" ? parseInt(text, 10) : parseMoney(text);
-    if (val === null || isNaN(val) || val < 0 || (key === "years" && (val < 1 || val > 40))) {
-      botSay([key === "years" ? "Please enter a number of years, like 15." : "Please enter an amount, like 250,000 or 250k."]);
+    const [key, kind] = CALC_STEPS[flow.step];
+    const val = kind === "money" ? parseMoney(text) : parseInt(text.replace(/[^\d]/g, ""), 10);
+    const bad = val === null || isNaN(val) || val < 0 ||
+      (kind === "years" && (val < 1 || val > 40)) || (kind === "count" && val > 20);
+    if (bad) {
+      botSay([kind === "years" ? "Please enter a number of years, like 5." : kind === "count" ? "Please enter a number, like 2." : "Please enter an amount, like 250,000 or 250k."]);
       return;
     }
     flow.data[key] = val;
@@ -159,18 +173,18 @@
     if (flow.step < CALC_STEPS.length) { botSay([CALC_STEPS[flow.step][2]]); return; }
 
     // Fill the on-page calculator so both stay in sync
-    CALC_STEPS.forEach(([k, id]) => {
-      const el = document.getElementById(id);
-      let v = flow.data[k];
-      if (k === "years") v = Math.min(30, Math.max(5, v));
-      el.value = k === "years" ? v : v.toLocaleString("en-US");
-      el.dispatchEvent(new Event("input", { bubbles: true }));
+    const d = flow.data;
+    window.BenCalc.setLife({
+      income: d.income, years: d.years, mortgage: d.mortgage, debts: d.debts,
+      finalExpenses: d.finalExpenses, other: 0, education: d.children ? 100000 : 0,
+      children: d.children, assets: d.have, insurance: 0,
     });
-    const result = document.getElementById("c-result").textContent;
+    window.BenCalc.showTab("life");
+    const result = window.BenCalc.lifeResult();
     flow = null;
     botSay(
-      [`Your estimated need is about <b>${result}</b>.`, "This is a simple educational estimate, not a recommendation. Ben can fine-tune it for your family and find the best price."],
-      [["Get a quote for this amount", "quote-calc"], ["Show me the calculator", "show-calc"], ["Main menu", "menu"]]
+      [`Your estimated need is about <b>${result}</b>.`, "This is an educational estimate, not a recommendation. Ben can fine-tune it for your family and find the best price."],
+      [["Get a quote for this amount", "quote-calc"], ["Show me the worksheet", "show-calc"], ["Main menu", "menu"]]
     );
   }
 
@@ -237,11 +251,16 @@
       case "quote-ltc": return startQuote("Long-Term Care");
       case "quote-family": return startQuote("Life Insurance for my family");
       case "quote-calc":
-        document.getElementById("estimate-field").value = document.getElementById("c-result").textContent;
+        document.getElementById("estimate-field").value = window.BenCalc.lifeResult();
         return startQuote("Life Insurance for my family");
       case "show-calc":
+        window.BenCalc.showTab("life");
         document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
-        return botSay(["I've filled in the calculator below with your answers. Feel free to adjust it."], [["Get a quote for this amount", "quote-calc"], ["Main menu", "menu"]]);
+        return botSay(["I've filled in Ben's worksheet with your answers. Add anything I skipped, like other expenses, and you can print it or save it as a PDF."], [["Get a quote for this amount", "quote-calc"], ["Main menu", "menu"]]);
+      case "show-retire":
+        window.BenCalc.showTab("retire");
+        document.getElementById("calculator").scrollIntoView({ behavior: "smooth" });
+        return botSay(["I've opened the retirement income gap calculator. Enter what you expect to spend each year, your outside income and your savings."], [["Talk to Ben about retirement income", "quote-ltc"], ["Main menu", "menu"]]);
       case "send": return flow && flow.type === "quote" && flow.step === 4 ? sendQuote() : startQuote();
       default: {
         const t = TOPICS[action] || TOPICS.menu;

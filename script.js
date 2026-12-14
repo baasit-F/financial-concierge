@@ -38,34 +38,6 @@ nav.querySelectorAll("a").forEach((a) =>
   })
 );
 
-// ===== Coverage calculator =====
-const money = (n) => "$" + Math.max(0, Math.round(n)).toLocaleString("en-US");
-const num = (id) => Number(document.getElementById(id).value.replace(/[^\d.]/g, "")) || 0;
-const calcIds = ["c-income", "c-years", "c-debt", "c-edu", "c-have"];
-let estimate = 0;
-
-function runCalc() {
-  const years = num("c-years");
-  document.getElementById("c-years-out").textContent = years;
-  estimate = num("c-income") * years + num("c-debt") + num("c-edu") - num("c-have");
-  estimate = Math.max(0, Math.round(estimate / 5000) * 5000);
-  document.getElementById("c-result").textContent = money(estimate);
-}
-calcIds.forEach((id) => {
-  const el = document.getElementById(id);
-  el.addEventListener("input", runCalc);
-  if (el.type === "text") {
-    el.addEventListener("blur", () => { el.value = num(id) ? num(id).toLocaleString("en-US") : ""; });
-  }
-});
-runCalc();
-
-document.getElementById("calc-cta").addEventListener("click", () => {
-  document.getElementById("estimate-field").value = money(estimate);
-  const family = document.querySelector('input[name="Interested In"][value^="Life Insurance"]');
-  if (family) family.checked = true;
-});
-
 // ===== 2-step quote form =====
 const form = document.getElementById("quote-form");
 const steps = form.querySelectorAll(".step");

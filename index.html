@@ -37,7 +37,7 @@
         <a href="#life-insurance">Life Insurance</a>
         <a href="#living-benefits">Living Benefits</a>
         <a href="#group-benefits">Group Benefits</a>
-        <a href="#calculator">Calculator</a>
+        <a href="#calculator">Calculators</a>
         <a href="#about">Meet Ben</a>
         <a href="tel:+10000000000" class="nav-phone" data-phone>(000) 000-0000</a>
         <a href="#quote" class="btn btn-primary btn-small">Get a Free Quote</a>
@@ -372,54 +372,190 @@
       </div>
     </section>
 
-    <!-- ============ CALCULATOR ============ -->
+    <!-- ============ CALCULATORS ============ -->
     <section class="section calc-section" id="calculator">
-      <div class="container calc-grid">
-        <div class="calc-copy">
-          <svg class="doodle-calc" viewBox="0 0 220 240" aria-hidden="true">
-            <g stroke="#142845" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M40 40 L170 28 L184 200 L54 214 Z" fill="#efe4cc"/>
-              <path d="M58 56 L156 48 L159 84 L61 92 Z" fill="#ffffff"/>
-              <circle cx="78" cy="118" r="11" fill="#dfe6ee"/><circle cx="108" cy="115" r="11" fill="#dfe6ee"/><circle cx="138" cy="112" r="11" fill="#dfe6ee"/>
-              <circle cx="81" cy="150" r="11" fill="#dfe6ee"/><circle cx="111" cy="147" r="11" fill="#dfe6ee"/><circle cx="141" cy="144" r="11" fill="#d1ae6e"/>
-              <circle cx="84" cy="182" r="11" fill="#dfe6ee"/><circle cx="114" cy="179" r="11" fill="#dfe6ee"/><circle cx="144" cy="176" r="11" fill="#d1ae6e"/>
-            </g>
-            <g stroke="#d1ae6e" stroke-width="8" stroke-linecap="round"><path d="M182 6 L174 26"/><path d="M204 18 L190 34"/><path d="M14 226 L30 212"/><path d="M34 238 L42 222"/></g>
-          </svg>
-          <span class="kicker">Free tool</span>
-          <h2><span class="mark">How much life insurance do you need?</span></h2>
-          <p>Get a quick ballpark in 30 seconds. Then let Ben fine-tune it for your family and find you the best price.</p>
-          <p class="fine">This estimate uses a simple income-replacement formula for educational purposes only. It is not a quote or a recommendation.</p>
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Free planning tools</span>
+          <h2><span class="mark">Run the numbers</span> with Ben's calculators.</h2>
+          <p>Start with the same life insurance worksheet Ben uses with his clients, or see how much of your retirement income depends on your investments. Totals update as you type, and nothing you enter is saved or sent anywhere.</p>
         </div>
-        <form class="calc-card" id="calc" onsubmit="return false">
-          <div class="field">
-            <label for="c-income">Your annual income</label>
-            <div class="money"><span>$</span><input id="c-income" type="text" inputmode="numeric" value="75,000"></div>
+
+        <div class="tool-tabs" role="tablist" aria-label="Calculators">
+          <button type="button" class="tool-tab is-active" role="tab" id="tab-life" aria-controls="panel-life" aria-selected="true">Life insurance needs</button>
+          <button type="button" class="tool-tab" role="tab" id="tab-retire" aria-controls="panel-retire" aria-selected="false" tabindex="-1">Retirement income gap</button>
+        </div>
+
+        <!-- Life insurance needs worksheet -->
+        <div class="tool-panel" id="panel-life" role="tabpanel" aria-labelledby="tab-life">
+          <div class="lc-grid">
+            <form class="lc-form" id="life-calc" onsubmit="return false">
+              <fieldset class="lc-step">
+                <legend><span>1</span>Income replacement</legend>
+                <div class="field-row">
+                <div class="field">
+                  <label for="lc-income">Annual income</label>
+                  <div class="money"><span>$</span><input id="lc-income" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+                </div>
+                <div class="field">
+                  <label for="lc-years">Years to cover</label>
+                  <input id="lc-years" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+                  <small>Ben's worksheet suggests 3 to 7 years.</small>
+                </div>
+                </div>
+                <p class="lc-subtotal">Total income replacement <output id="lc-incomeTotal">$0</output></p>
+              </fieldset>
+
+              <fieldset class="lc-step">
+                <legend><span>2</span>Mortgage balance</legend>
+                <div class="field-row">
+                <div class="field">
+                  <label for="lc-mortgage">Outstanding mortgage balance</label>
+                  <div class="money"><span>$</span><input id="lc-mortgage" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+                </div>
+                <div class="field">
+                  <label for="lc-mortgageYears">Years left on mortgage</label>
+                  <input id="lc-mortgageYears" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+                  <small>A guide to how long your coverage should last.</small>
+                </div>
+                </div>
+                <p class="lc-subtotal">Total mortgage <output id="lc-mortgageTotal">$0</output></p>
+              </fieldset>
+
+              <fieldset class="lc-step">
+                <legend><span>3</span>Other debts &amp; expenses</legend>
+                <div class="field">
+                  <label for="lc-debts">Current debt: auto, loans, credit cards</label>
+                  <div class="money"><span>$</span><input id="lc-debts" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+                </div>
+                <div class="field-row">
+                <div class="field">
+                  <label for="lc-finalExpenses">Final expenses</label>
+                  <div class="money"><span>$</span><input id="lc-finalExpenses" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+                  <small>Typically $10,000 to $15,000.</small>
+                </div>
+                <div class="field">
+                  <label for="lc-other">Other expenses</label>
+                  <div class="money"><span>$</span><input id="lc-other" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+                </div>
+                </div>
+                <p class="lc-subtotal">Total other debts &amp; expenses <output id="lc-otherTotal">$0</output></p>
+              </fieldset>
+
+              <fieldset class="lc-step">
+                <legend><span>4</span>Education</legend>
+                <div class="field-row">
+                <div class="field">
+                  <label for="lc-education">Education cost per child</label>
+                  <div class="money"><span>$</span><input id="lc-education" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+                  <small>About $100,000 for a public university or $200,000 for a private college.</small>
+                </div>
+                <div class="field">
+                  <label for="lc-children">Number of children</label>
+                  <input id="lc-children" type="text" inputmode="numeric" placeholder="0" autocomplete="off">
+                </div>
+                </div>
+                <p class="lc-subtotal">Total education <output id="lc-educationTotal">$0</output></p>
+              </fieldset>
+
+              <fieldset class="lc-step">
+                <legend><span>5</span>What your family already has</legend>
+                <div class="field-row">
+                <div class="field">
+                  <label for="lc-assets">Savings, CDs &amp; other assets</label>
+                  <div class="money"><span>$</span><input id="lc-assets" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+                </div>
+                <div class="field">
+                  <label for="lc-insurance">Other life insurance</label>
+                  <div class="money"><span>$</span><input id="lc-insurance" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
+                </div>
+                </div>
+                <p class="lc-subtotal">Total available assets <output id="lc-assetsTotal">$0</output></p>
+              </fieldset>
+            </form>
+
+            <a href="#lc-summary" class="lc-live" id="lc-live" aria-hidden="true" tabindex="-1">Estimated need <b id="lc-live-amount">$0</b><span>See summary ↓</span></a>
+
+            <aside class="lc-summary" id="lc-summary" aria-live="polite">
+              <h3>Your summary</h3>
+              <dl class="lc-rows">
+                <div><dt>Income replacement</dt><dd id="lc-sum-income">$0</dd></div>
+                <div><dt>Mortgage</dt><dd id="lc-sum-mortgage">$0</dd></div>
+                <div><dt>Other debts &amp; expenses</dt><dd id="lc-sum-other">$0</dd></div>
+                <div><dt>Education</dt><dd id="lc-sum-education">$0</dd></div>
+                <div class="lc-row-total"><dt>Total expenses</dt><dd id="lc-expensesTotal">$0</dd></div>
+                <div class="lc-row-minus"><dt>Less assets &amp; other insurance</dt><dd id="lc-sum-assets">−$0</dd></div>
+              </dl>
+              <div class="calc-result">
+                <span>Life insurance you might need</span>
+                <strong id="lc-result">$0</strong>
+              </div>
+              <a href="#quote" class="btn btn-primary btn-block btn-lg" id="calc-cta">Get a Quote for This Amount</a>
+              <div class="field lc-name">
+                <label for="lc-name">Your name <span class="optional">(optional, for your printout)</span></label>
+                <input id="lc-name" type="text" autocomplete="name">
+              </div>
+              <div class="lc-actions">
+                <button type="button" class="btn btn-outline" data-print="life">Print / Save PDF</button>
+                <button type="button" class="link-back" id="lc-clear">Clear all</button>
+              </div>
+              <p class="fine">An educational estimate, not a quote, an insurer illustration or an underwriting decision. It doesn't account for taxes, inflation, investment returns, Social Security survivor benefits or changing needs. Ben can fine-tune it with you.</p>
+            </aside>
           </div>
-          <div class="field">
-            <label for="c-years">Years your family would need support: <output id="c-years-out">15</output></label>
-            <input id="c-years" type="range" min="5" max="30" step="1" value="15">
+        </div>
+
+        <!-- Retirement income gap -->
+        <div class="tool-panel" id="panel-retire" role="tabpanel" aria-labelledby="tab-retire" hidden>
+          <div class="lc-grid">
+            <form class="lc-form" id="retire-calc" onsubmit="return false">
+              <fieldset class="lc-step">
+                <legend><span>A</span>Your retirement picture</legend>
+                <div class="field">
+                  <label for="rc-spending">Expected yearly spending in retirement</label>
+                  <div class="money"><span>$</span><input id="rc-spending" type="text" inputmode="decimal" placeholder="50,000" autocomplete="off"></div>
+                  <small>What you expect to spend each year.</small>
+                </div>
+                <div class="field">
+                  <label for="rc-outside">Yearly income from outside sources</label>
+                  <div class="money"><span>$</span><input id="rc-outside" type="text" inputmode="decimal" placeholder="20,000" autocomplete="off"></div>
+                  <small>Social Security, pensions, rental income and similar.</small>
+                </div>
+                <div class="field">
+                  <label for="rc-portfolio">Total investment portfolio</label>
+                  <div class="money"><span>$</span><input id="rc-portfolio" type="text" inputmode="decimal" placeholder="750,000" autocomplete="off"></div>
+                  <small>401(k)s, IRAs, brokerage accounts and other savings you'll draw from.</small>
+                </div>
+                <button type="button" class="link-back rc-reset" id="rc-reset">Reset example</button>
+              </fieldset>
+              <div class="rc-explain">
+                <h3>Why it matters</h3>
+                <p>The more your retirement income depends on your investments, the more a market downturn can throw off your plan. Someone relying on their portfolio for 60% of their income is more exposed than someone relying on it for 20%.</p>
+                <ul class="ticks">
+                  <li><b>Income gap:</b> the yearly spending your outside income doesn't cover.</li>
+                  <li><b>Initial withdrawal rate:</b> the share of your portfolio you'd draw in the first year.</li>
+                  <li><b>Portfolio reliance rate:</b> the share of your spending that depends on your investments.</li>
+                </ul>
+              </div>
+            </form>
+
+            <aside class="lc-summary" aria-live="polite">
+              <h3>Your results</h3>
+              <dl class="lc-rows">
+                <div><dt>Annual income gap</dt><dd id="rc-gap">$0</dd></div>
+                <div><dt>Initial withdrawal rate</dt><dd id="rc-withdrawal">0%</dd></div>
+                <div class="lc-row-total"><dt>Portfolio reliance rate</dt><dd id="rc-reliance">0%</dd></div>
+              </dl>
+              <div class="rc-bar" aria-hidden="true"><span id="rc-bar"></span></div>
+              <p class="rc-coverage" id="rc-coverage"></p>
+              <a href="#quote" class="btn btn-primary btn-block btn-lg" id="rc-cta">Talk to Ben About Your Gap</a>
+              <p class="rc-note">Ben can walk you through options for guaranteed retirement income that may help cover the gap.<sup>*</sup></p>
+              <div class="lc-actions">
+                <button type="button" class="btn btn-outline" data-print="retire">Print / Save PDF</button>
+              </div>
+              <p class="fine">An educational illustration only. It is not a projection of how long your savings will last, an investment recommendation or a guarantee. The reliance rate is one of many factors to consider.</p>
+            </aside>
           </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="c-debt">Mortgage &amp; debts</label>
-              <div class="money"><span>$</span><input id="c-debt" type="text" inputmode="numeric" value="250,000"></div>
-            </div>
-            <div class="field">
-              <label for="c-edu">College / other goals</label>
-              <div class="money"><span>$</span><input id="c-edu" type="text" inputmode="numeric" value="50,000"></div>
-            </div>
-          </div>
-          <div class="field">
-            <label for="c-have">Existing coverage &amp; savings</label>
-            <div class="money"><span>$</span><input id="c-have" type="text" inputmode="numeric" value="100,000"></div>
-          </div>
-          <div class="calc-result">
-            <span>Your estimated need</span>
-            <strong id="c-result">$1,325,000</strong>
-          </div>
-          <a href="#quote" class="btn btn-primary btn-block btn-lg" id="calc-cta">Get a Quote for This Amount</a>
-        </form>
+        </div>
       </div>
     </section>
 
@@ -587,7 +723,7 @@
       </div>
       <div>
         <p class="footer-head">Coverage</p>
-        <p><a href="#life-insurance">Life Insurance</a><br><a href="#group-benefits">Group Health Benefits</a><br><a href="#long-term-care">Long-Term Care</a><br><a href="#calculator">Coverage Calculator</a></p>
+        <p><a href="#life-insurance">Life Insurance</a><br><a href="#group-benefits">Group Health Benefits</a><br><a href="#long-term-care">Long-Term Care</a><br><a href="#calculator">Calculators</a></p>
       </div>
     </div>
     <div class="container disclosures">
@@ -623,7 +759,52 @@
     </form>
   </section>
 
+  <!-- ============ PRINTABLE WORKSHEETS (print only) ============ -->
+  <article class="worksheet" id="ws-life" aria-hidden="true">
+    <header class="ws-head">
+      <div><strong>Benjamin Prybutok</strong><br>Insurance Advisor &amp; Finance Professional Since 1984</div>
+      <div class="ws-meta">Prepared for: <span id="ws-name">________________________</span><br>Date: <span id="ws-date"></span></div>
+    </header>
+    <h1>How Much Life Insurance Do You Need?</h1>
+    <h2>1. Income replacement</h2>
+    <div class="ws-row"><span>Annual income × years to cover</span><b id="ws-incomeInputs"></b></div>
+    <div class="ws-row ws-total"><span>Total</span><b id="ws-income"></b></div>
+    <h2>2. Mortgage balance</h2>
+    <div class="ws-row"><span>Mortgage balance</span><b id="ws-mortgage"></b></div>
+    <div class="ws-row"><span>Years left on mortgage (guide to coverage length)</span><b id="ws-mortgageYears"></b></div>
+    <h2>3. Other debts &amp; expenses</h2>
+    <div class="ws-row"><span>Current debt (auto, loans, credit cards)</span><b id="ws-debts"></b></div>
+    <div class="ws-row"><span>Final expenses</span><b id="ws-final"></b></div>
+    <div class="ws-row"><span>Other</span><b id="ws-other"></b></div>
+    <div class="ws-row ws-total"><span>Total</span><b id="ws-otherTotal"></b></div>
+    <h2>4. Education</h2>
+    <div class="ws-row"><span>Cost per child × number of children</span><b id="ws-eduInputs"></b></div>
+    <div class="ws-row ws-total"><span>Total</span><b id="ws-education"></b></div>
+    <div class="ws-row ws-total ws-gap"><span>Total expenses</span><b id="ws-expenses"></b></div>
+    <h2>5. What your family already has</h2>
+    <div class="ws-row"><span>Savings, CDs &amp; other assets</span><b id="ws-assets"></b></div>
+    <div class="ws-row"><span>Other life insurance</span><b id="ws-insurance"></b></div>
+    <div class="ws-row ws-total"><span>Total assets</span><b id="ws-assetsTotal"></b></div>
+    <div class="ws-final"><span>Life insurance you might need</span><b id="ws-needed"></b></div>
+    <p class="ws-foot">Educational estimate only, not a quote or underwriting decision. Call Ben to review your numbers: <span class="ws-phone"></span></p>
+  </article>
+  <article class="worksheet" id="ws-retire" aria-hidden="true">
+    <header class="ws-head">
+      <div><strong>Benjamin Prybutok</strong><br>Insurance Advisor &amp; Finance Professional Since 1984</div>
+      <div class="ws-meta">Date: <span class="ws-date2"></span></div>
+    </header>
+    <h1>Retirement Income Gap</h1>
+    <div class="ws-row"><span>A. Expected yearly spending</span><b id="wr-spending"></b></div>
+    <div class="ws-row"><span>B. Yearly income from outside sources</span><b id="wr-outside"></b></div>
+    <div class="ws-row ws-total"><span>C. Income gap (A − B)</span><b id="wr-gap"></b></div>
+    <div class="ws-row"><span>D. Total investment portfolio</span><b id="wr-portfolio"></b></div>
+    <div class="ws-row"><span>Initial withdrawal rate (C ÷ D)</span><b id="wr-withdrawal"></b></div>
+    <div class="ws-final"><span>Portfolio reliance rate (C ÷ A)</span><b id="wr-reliance"></b></div>
+    <p class="ws-foot">Educational illustration only, not an investment recommendation, projection or guarantee. Call Ben to talk it through: <span class="ws-phone"></span></p>
+  </article>
+
   <script src="script.js"></script>
+  <script src="calculators.js"></script>
   <script src="chatbot.js"></script>
 </body>
 </html>
