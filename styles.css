@@ -472,38 +472,68 @@ summary.ethics-head:focus-visible { outline: 3px solid var(--mint); outline-offs
   .site-nav a { font-size: .74rem; }
 }
 
-/* Home hero: Ben's photo + his quote */
-.home-hero { background: var(--grain), var(--paper); padding: 64px 0 56px; }
-.home-hero-grid { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 64px; align-items: center; max-width: 1100px; }
-.portrait { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; border: 3px solid var(--ink); box-shadow: 12px 12px 0 var(--mint); background: var(--ink); }
+/* Home hero: Ben's photo, name and role, then his quote */
+.home-hero { background: var(--grain), var(--paper); padding: 44px 0 40px; }
+.home-hero-grid { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 60px; align-items: center; max-width: 1060px; }
+.portrait { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; border: 3px solid var(--ink); box-shadow: 10px 10px 0 var(--mint); background: var(--ink); }
 .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
 .portrait-monogram { display: none; }
 .portrait.no-photo .portrait-monogram, .about-photo.no-photo .portrait-monogram { position: absolute; inset: 0; display: grid; place-items: center; color: var(--mint); font-family: var(--slab); font-style: italic; font-weight: 700; font-size: clamp(4rem, 9vw, 7rem); letter-spacing: .02em; }
-.home-quote { font-size: clamp(2rem, 4.2vw, 3.3rem); line-height: 1.14; font-weight: 900; letter-spacing: -.015em; margin: 0 0 22px; }
-.home-byline { margin: 0; font-weight: 700; color: var(--teal); font-size: 1.1rem; }
+.home-name { font-size: clamp(2.5rem, 4.8vw, 3.7rem); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 8px; }
+.home-role { margin: 0; font-size: clamp(1.1rem, 1.7vw, 1.3rem); font-weight: 700; color: var(--teal); }
+/* the one warm accent: a gold rule beside Ben's quote */
+.home-quote { margin: 26px 0 0; padding: 4px 0 4px 20px; border-left: 4px solid var(--mint); }
+.home-quote p { margin: 0; font-family: var(--slab); font-style: italic; font-weight: 700; font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.35; color: var(--ink); }
+.home-intro { margin: 18px 0 0; font-size: 1.08rem; font-weight: 500; color: var(--muted); max-width: 560px; }
 
-/* "What can I help you with?" */
-.help { padding: 44px 0 80px; }
-.help-inner { max-width: 820px; }
-.help h2 { font-size: clamp(1.4rem, 2.6vw, 1.8rem); margin-bottom: 18px; }
-.help-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.help-link { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; border: 2px solid var(--line); border-radius: 16px; color: var(--ink); font-weight: 700; font-size: 1.08rem; text-decoration: none; background: var(--white); transition: border-color .15s, transform .15s; }
-.help-link:hover { border-color: var(--ink); transform: translateX(3px); }
-.help-link:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
-.help-arrow { flex: none; font-size: 1.3rem; color: var(--teal); }
-.help-primary { background: var(--ink); border-color: var(--ink); color: var(--white); font-size: 1.22rem; font-weight: 800; padding: 22px 24px; box-shadow: 0 8px 0 -2px var(--mint); }
+/* "What can I help you with?": one clear first step, then plain text links */
+.help { padding: 30px 0 72px; }
+.help-inner { max-width: 1060px; }
+.help h2 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); margin-bottom: 14px; }
+.help-list, .help-more { list-style: none; margin: 0; padding: 0; }
+.help-primary { display: inline-flex; align-items: center; gap: 18px; background: var(--ink); color: var(--white); font-size: 1.18rem; font-weight: 800; padding: 18px 26px; border-radius: 16px; text-decoration: none; box-shadow: 0 8px 0 -2px var(--mint); transition: transform .15s, box-shadow .15s; }
+.help-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 0 -2px var(--mint); }
+.help-primary:focus-visible, .help-more a:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+.help-arrow { flex: none; font-size: 1.2rem; }
 .help-primary .help-arrow { color: var(--mint); }
+.help-more { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px 30px; }
+.help-more a { display: inline-flex; align-items: center; gap: 8px; color: var(--teal); font-weight: 700; text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.help-more a:hover { color: var(--ink); border-bottom-color: var(--mint); }
+.help-more .help-arrow { font-size: 1rem; }
 @media (max-width: 760px) {
-  .home-hero { padding: 20px 0 4px; }
-  .home-hero-grid { grid-template-columns: 1fr; gap: 14px; justify-items: center; text-align: center; }
-  .portrait { width: 132px; aspect-ratio: 1 / 1; border-radius: 50%; box-shadow: 5px 5px 0 var(--mint); }
+  .home-hero { padding: 20px 0 6px; }
+  /* photo sits right next to Ben's name and role */
+  .home-hero-grid { grid-template-columns: 92px minmax(0, 1fr); grid-template-areas: "photo id" "quote quote" "intro intro"; gap: 0 16px; align-items: center; }
+  .home-hero-copy { display: contents; }
+  .portrait { grid-area: photo; width: 92px; aspect-ratio: 1 / 1; border-radius: 50%; box-shadow: 4px 4px 0 var(--mint); }
   .portrait-monogram { font-size: 2.8rem !important; }
-  .home-quote { font-size: 1.42rem; line-height: 1.2; margin-bottom: 8px; }
-  .home-byline { font-size: .9rem; }
+  .portrait.no-photo .portrait-monogram { font-size: 2rem !important; }
+  .home-id { grid-area: id; }
+  .home-name { font-size: 1.75rem; margin-bottom: 4px; }
+  .home-role { font-size: 1rem; }
+  .home-quote { grid-area: quote; margin-top: 18px; padding-left: 14px; }
+  .home-quote p { font-size: 1.1rem; }
+  .home-intro { grid-area: intro; margin-top: 10px; font-size: .98rem; }
   .help { padding: 18px 0 44px; }
-  .help h2 { text-align: center; font-size: 1.15rem; margin-bottom: 12px; }
-  .help-link { padding: 14px 16px; font-size: .98rem; }
-  .help-primary { padding: 16px 18px; font-size: 1.04rem; }
+  .help h2 { font-size: 1.1rem; margin-bottom: 10px; }
+  .help-primary { display: flex; justify-content: flex-start; gap: 12px; padding: 16px 18px; font-size: 1.04rem; }
+  .help-more { flex-direction: column; align-items: flex-start; gap: 2px; margin-top: 16px; }
+  .help-more a { font-size: .95rem; font-weight: 600; }
+}
+
+/* Short phones (e.g. iPhone SE): tighter spacing so the first link clears the chat button */
+@media (max-width: 760px) and (max-height: 600px) {
+  .home-hero { padding-top: 12px; }
+  .portrait { width: 80px; }
+  .home-hero-grid { grid-template-columns: 80px minmax(0, 1fr); }
+  .home-name { font-size: 1.55rem; }
+  .home-role { font-size: 1rem; }
+  .home-quote { margin-top: 12px; }
+  .home-quote p { font-size: 1rem; }
+  .home-intro { margin-top: 8px; font-size: .92rem; line-height: 1.5; }
+  .help { padding-top: 12px; }
+  .help h2 { margin-bottom: 8px; }
+  .help-primary { padding: 14px 16px; }
 }
 
 /* Compact footer */
