@@ -1,0 +1,13 @@
+# Netlify: clean, shareable URLs for each page (query strings such as ?interest= are kept)
+/coverage                   /coverage.html                   200
+/living-benefits            /living-benefits.html            200
+/about                      /about.html                      200
+/quote                      /quote.html                      200
+/calculators                /calculators.html                200
+/life-insurance-calculator  /life-insurance-calculator.html  200
+/retirement-calculator      /retirement-calculator.html      200
+/thank-you                  /thank-you.html                  200
+
+# Old links. Anchors such as /#calculator are handled by a small script in index.html,
+# because browsers don't send the #part to the server.
+/calculator                 /calculators                     301

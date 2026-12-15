@@ -1,41 +1,29 @@
 // ===== Site settings — update these in one place =====
 const SITE = {
-  // Dedicated advertising phone number (still to be acquired). Digits only, US format.
-  phone: "0000000000",
+  // Dedicated advertising phone number. Leave empty until it's confirmed:
+  // phone links stay hidden until a real 10-digit number is set here (e.g. "7185551234").
+  phone: "",
   // Where quote requests are emailed (via FormSubmit.co)
   leadEmail: "Bpryb718@outlook.com",
 };
+SITE.digits = SITE.phone.replace(/\D/g, "");
+SITE.hasPhone = SITE.digits.length === 10 && !/^0+$/.test(SITE.digits);
+SITE.prettyPhone = SITE.hasPhone ? `(${SITE.digits.slice(0, 3)}) ${SITE.digits.slice(3, 6)}-${SITE.digits.slice(6)}` : "";
 
-// Apply phone number everywhere it appears
-(function applyPhone() {
-  const d = SITE.phone.replace(/\D/g, "");
-  if (d.length !== 10) return;
-  const pretty = `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
+// Show phone links only once a real number is set
+if (SITE.hasPhone) {
   document.querySelectorAll("[data-phone]").forEach((el) => {
-    el.href = `tel:+1${d}`;
-    el.textContent = el.textContent.replace(/\(\d{3}\) \d{3}-\d{4}/, pretty);
+    el.href = `tel:+1${SITE.digits}`;
+    el.textContent = SITE.prettyPhone;
+    el.hidden = false;
   });
-  document.querySelectorAll("[data-phone-btn]").forEach((el) => (el.href = `tel:+1${d}`));
-})();
+}
 
 // Footer year
-document.getElementById("year").textContent = new Date().getFullYear();
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// Mobile nav
-const toggle = document.querySelector(".nav-toggle");
-const nav = document.querySelector(".site-nav");
-toggle.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
-  toggle.setAttribute("aria-expanded", open);
-});
-nav.querySelectorAll("a").forEach((a) =>
-  a.addEventListener("click", () => {
-    nav.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-  })
-);
-
-// ===== 2-step quote form (home page only) =====
+// ===== 2-step quote form (/quote page) =====
 const form = document.getElementById("quote-form");
 if (form) {
   // Redirect target for the non-AJAX fallback post
@@ -98,14 +86,14 @@ if (form) {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.success === "false" || data.success === false) throw new Error(data.message || "Request failed");
-      window.location.href = "thank-you.html";
+      window.location.href = "/thank-you.html";
     } catch (err) {
       // Fall back to a normal form post if the AJAX call is blocked
       form.submit();
     }
   });
 
-  // Coming from a calculator page: index.html?interest=...&estimate=...#quote
+  // Coming from a calculator or coverage page: /quote?interest=...&estimate=...
   const params = new URLSearchParams(location.search);
   if (params.get("estimate")) document.getElementById("estimate-field").value = params.get("estimate");
   const interest = params.get("interest");

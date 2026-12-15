@@ -1,6 +1,6 @@
 // ===== Simple rule-based chat assistant =====
-// Explains coverage types, and walks visitors through the calculator or a quote request.
-// Everything runs in the browser; quote requests go through the main form (FormSubmit).
+// Explains coverage types, runs a quick coverage estimate, and sends visitors to the right page.
+// Everything runs in the browser; quote requests go through the form on /quote (FormSubmit).
 (function () {
   const launcher = document.querySelector(".chat-launcher");
   const panel = document.getElementById("chat-panel");
@@ -173,13 +173,13 @@
     flow.step++;
     if (flow.step < CALC_STEPS.length) { botSay([CALC_STEPS[flow.step][2]]); return; }
 
-    // Same formula as Ben's worksheet (life-insurance-calculator.html)
+    // Same formula as Ben's worksheet (/life-insurance-calculator)
     const d = flow.data;
     const edu = d.children ? 100000 : 0;
     const need = Math.max(0, d.income * d.years + d.mortgage + d.debts + d.finalExpenses + edu * d.children - d.have);
     lastCalc = {
       result: fmt(need),
-      url: "life-insurance-calculator.html?" + new URLSearchParams({
+      url: "/life-insurance-calculator?" + new URLSearchParams({
         income: d.income, years: d.years, mortgage: d.mortgage, debts: d.debts,
         finalExpenses: d.finalExpenses, education: edu, children: d.children, assets: d.have,
       }).toString(),
@@ -198,55 +198,30 @@
     ["My business", "Business / Key-Person Life Insurance"],
   ];
 
-  function startQuote(preset) {
-    flow = { type: "quote", step: preset ? 1 : 0, data: { interest: preset } };
-    if (preset) { botSay(["Great, I'll get that started. What's your first and last name?"]); return; }
-    botSay(["Happy to help! It takes about a minute. What would you like to protect?"], INTERESTS.map(([l, v]) => [l, "interest:" + v]));
-  }
-  function quoteAnswer(text) {
-    const d = flow.data;
-    if (flow.step === 1) {
-      const parts = text.trim().split(/\s+/);
-      if (parts.length < 2) { botSay(["Please enter your first and last name."]); return; }
-      d.first = parts[0]; d.last = parts.slice(1).join(" ");
-      flow.step = 2; botSay([`Thanks, ${escapeHtml(d.first)}! What's the best email address for your quote?`]); return;
-    }
-    if (flow.step === 2) {
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text.trim())) { botSay(["That email doesn't look quite right. Could you check it?"]); return; }
-      d.email = text.trim();
-      flow.step = 3; botSay(["And the best phone number to reach you?"]); return;
-    }
-    if (flow.step === 3) {
-      if (text.replace(/\D/g, "").length < 10) { botSay(["Please enter a 10-digit phone number."]); return; }
-      d.phone = text.trim();
-      flow.step = 4;
-      botSay(
-        [`Here's what I'll send Ben:<br><b>${escapeHtml(d.first)} ${escapeHtml(d.last)}</b><br>${escapeHtml(d.email)}<br>${escapeHtml(d.phone)}<br><i>${escapeHtml(d.interest)}</i>`, "Ready to send?"],
-        [["Yes, send my request", "send"], ["Start over", "quote"]]
-      );
-    }
-  }
-  function sendQuote() {
-    const d = flow.data;
-    const form = document.getElementById("quote-form");
-    const radio = form.querySelector(`input[name="Interested In"][value="${d.interest}"]`);
-    if (radio) radio.checked = true;
-    document.getElementById("first-name").value = d.first;
-    document.getElementById("last-name").value = d.last;
-    document.getElementById("email").value = d.email;
-    document.getElementById("phone").value = d.phone;
-    const msg = form.querySelector('input[name="Message"]') || Object.assign(document.createElement("input"), { type: "hidden", name: "Message" });
-    msg.value = "Submitted through the website chat assistant";
-    form.appendChild(msg);
-    flow = null;
-    say("Sending now. Ben will personally reach out within one business day!");
+  // Quotes go through the form on /quote, which handles submission.
+  function goToQuote(interest, estimate) {
+    const params = new URLSearchParams({ interest });
+    if (estimate) params.set("estimate", estimate);
+    say("Taking you to the quote form. Your choice is already filled in, so it only takes a minute.");
     setChips([]);
-    setTimeout(() => form.requestSubmit(), 600);
+    setTimeout(() => (location.href = "/quote?" + params.toString()), 900);
+  }
+  function startQuote(preset) {
+    flow = null;
+    if (preset) return goToQuote(preset);
+    botSay(["Happy to help! What would you like to protect?"], INTERESTS.map(([l, v]) => [l, "interest:" + v]));
+  }
+
+  function contactLine() {
+    const email = `<a href="mailto:${SITE.leadEmail}">${SITE.leadEmail}</a>`;
+    return SITE.hasPhone
+      ? `Call <a href="tel:+1${SITE.digits}">${SITE.prettyPhone}</a>, email ${email} or pick a topic:`
+      : `Email ${email} or pick a topic:`;
   }
 
   // ---------- routing ----------
   function handleAction(action) {
-    if (action.startsWith("interest:")) { flow = { type: "quote", step: 1, data: { interest: action.slice(9) } }; botSay(["Great choice. What's your first and last name?"]); return; }
+    if (action.startsWith("interest:")) return goToQuote(action.slice(9));
     switch (action) {
       case "calc": return startCalc();
       case "quote": return startQuote();
@@ -254,15 +229,13 @@
       case "quote-ltc": return startQuote("Long-Term Care");
       case "quote-family": return startQuote("Life Insurance for my family");
       case "quote-calc":
-        if (lastCalc) document.getElementById("estimate-field").value = lastCalc.result;
-        return startQuote("Life Insurance for my family");
+        return goToQuote("Life Insurance for my family", lastCalc && lastCalc.result);
       case "show-calc":
-        location.href = lastCalc ? lastCalc.url : "life-insurance-calculator.html";
+        location.href = lastCalc ? lastCalc.url : "/life-insurance-calculator";
         return;
       case "show-retire":
-        location.href = "retirement-calculator.html";
+        location.href = "/retirement-calculator";
         return;
-      case "send": return flow && flow.type === "quote" && flow.step === 4 ? sendQuote() : startQuote();
       default: {
         const t = TOPICS[action] || TOPICS.menu;
         return botSay(t.text, t.next);
@@ -273,11 +246,10 @@
   function handleText(text) {
     if (/^(cancel|stop|menu|start over)$/i.test(text.trim())) { flow = null; return handleAction("menu"); }
     if (flow && flow.type === "calc") return calcAnswer(text);
-    if (flow && flow.type === "quote" && flow.step >= 1 && flow.step <= 3) return quoteAnswer(text);
     const hit = KEYWORDS.find(([re]) => re.test(text));
     if (hit) return handleAction(hit[1]);
     botSay(
-      ["I'm a simple assistant, so I may not have the answer to that one. Ben can answer any question personally.", `Call <a href="${document.querySelector("[data-phone]").getAttribute("href")}">${document.querySelector("[data-phone]").textContent.replace(/^Call /, "")}</a> or pick a topic:`],
+      ["I'm a simple assistant, so I may not have the answer to that one. Ben can answer any question personally.", contactLine()],
       MAIN_MENU
     );
   }

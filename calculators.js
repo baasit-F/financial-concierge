@@ -1,8 +1,8 @@
 // ===== Ben's calculators =====
-// life-insurance-calculator.html: life insurance needs worksheet (the worksheet Ben uses with clients)
-// retirement-calculator.html:     retirement income gap / portfolio reliance
+// /life-insurance-calculator: life insurance needs worksheet (the worksheet Ben uses with clients)
+// /retirement-calculator:     retirement income gap / portfolio reliance
 // Everything is calculated in the browser. Nothing is saved or sent.
-// "Get a quote" buttons link to the home page quote form with the result in the URL (?estimate=...).
+// "Get a quote" buttons link to the /quote form with the result in the URL (?estimate=...).
 (function () {
   const $ = (id) => document.getElementById(id);
   const set = (id, t) => { const el = $(id); if (el) el.textContent = t; };
@@ -19,7 +19,7 @@
   };
   const params = new URLSearchParams(location.search);
   const quoteUrl = (interest, estimate) =>
-    "index.html?" + new URLSearchParams({ interest, estimate }).toString() + "#quote";
+    "/quote?" + new URLSearchParams({ interest, estimate }).toString();
 
   // ---------- Printing (shared) ----------
   const today = new Date().toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
@@ -28,9 +28,9 @@
     document.querySelectorAll("button[data-print]").forEach((b) =>
       b.addEventListener("click", () => {
         render();
-        const p = document.querySelector("[data-phone]");
-        const phone = p ? p.textContent.replace(/^Call\s*/i, "").trim() : "";
-        document.querySelectorAll(".ws-phone").forEach((el) => (el.textContent = phone));
+        // Add the phone number to the printout once one is confirmed in script.js
+        if (typeof SITE !== "undefined" && SITE.hasPhone)
+          document.querySelectorAll(".ws-contact").forEach((el) => (el.textContent = `${SITE.prettyPhone} · ${SITE.leadEmail}`));
         document.body.dataset.print = b.dataset.print;
         window.print();
       })
