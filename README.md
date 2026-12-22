@@ -8,15 +8,16 @@ Static website (HTML/CSS/JS, no build step), hosted on Netlify. Primary focus: *
 
 | URL | File | What's on it |
 |---|---|---|
-| `/` | `index.html` | Ben's photo and quote, "What can I help you with?" links |
+| `/` | `index.html` | Living Insurance hero ("It's not about dying. It's about living."), the mission, and "What matters most to you?" links |
 | `/coverage` | `coverage.html` | Life, group health, long-term care and business protection; the three ways to plan for long-term care; coverage FAQs |
 | `/living-benefits` | `living-benefits.html` | How living benefits work, plus FAQs |
 | `/about` | `about.html` | Meet Ben: bio, credentials, MDRT and the MDRT Code of Ethics |
-| `/quote` | `quote.html` | The two-step quote form |
+| `/quote` | `quote.html` | "Discover Your Options": four discovery questions, a neutral summary, then an optional contact form |
 | `/calculators` | `calculators.html` | Links to both calculators |
 | `/life-insurance-calculator` | `life-insurance-calculator.html` | Ben's life insurance needs worksheet |
 | `/retirement-calculator` | `retirement-calculator.html` | Retirement income gap calculator |
-| `/thank-you` | `thank-you.html` | Shown after a quote request is sent |
+| `/thank-you` | `thank-you.html` | Shown after a request is sent |
+| `/privacy` | `privacy.html` | Privacy notice (linked from the consent box) |
 
 Clean URLs are set up in `_redirects` (Netlify). The `.html` addresses keep working too. Old one-page links such as `/#calculator` or `/#quote` are forwarded to the new pages by a short script at the top of `index.html`.
 
@@ -34,9 +35,11 @@ The header and footer are repeated in each page file (there is no build step). I
 | `assets/img/` | Ben's headshot and optional photos (see below) |
 | `assets/mdrt/` | Put the official MDRT logos here |
 
-## How the quote form works
+## How the discovery form works
 
-Submissions go through [FormSubmit](https://formsubmit.co) (free, no server needed) and arrive at **Bpryb718@outlook.com** as a table with name, email, phone, interest, best time and message.
+Visitors answer four questions (no contact details or health questions) and see a summary of their answers. Contact details are optional. Coming from a calculator or the assistant (`/quote?interest=...&estimate=...`) or the "Talk to Ben" link (`/quote#contact`) skips straight to the summary and contact step.
+
+Submissions go through [FormSubmit](https://formsubmit.co) (free, no server needed) and arrive at **Bpryb718@outlook.com** as a table with the four answers, name, state, email, phone, preferred contact method, consent, and any calculator interest or estimate. Nothing is sent unless the visitor checks the consent box.
 
 **One-time activation:** the first time someone submits the form on the live site, FormSubmit sends a confirmation email to Bpryb718@outlook.com. Click **Activate** in that email — leads won't be delivered until you do. Check the junk folder.
 
@@ -53,6 +56,8 @@ Optional: after activating, FormSubmit gives you a random alias (e.g. `https://f
   Follow MDRT's logo usage guidelines (correct year, no alterations).
 - [ ] **Optional photos** — the coverage cards show colored panels until photos are added. Drop licensed photos into `assets/img/` named `product-life.jpg`, `product-group.jpg`, `product-ltc.jpg` and `product-business.jpg` (landscape, ~1200px wide).
 - [ ] **License info** — add state license numbers if desired.
+- [ ] **Living Insurance brand** (from the working binder) — trademark, domain and trade-name clearance for "Living Insurance"; owner and compliance approval of the new homepage copy, navigation labels, consent wording (`quote.html`) and privacy notice (`privacy.html`).
+- [ ] **Not built yet, waiting on approval** — Longevity Center, Longevity Quotient assessment, John Hancock Vitality page (the "up to 25%" savings claim needs current carrier-approved wording), and the PAY funding-strategy content. Server-side lead handling (validation, rate limiting, CRM routing) would need a backend; the site currently emails leads via FormSubmit.
 - [ ] **Compliance review** — replace the bracketed placeholders in the footer disclosures (agency, broker-dealer, states licensed) and have compliance approve the site, especially the retirement income gap calculator and the mention of guaranteed retirement income on the Meet Ben page.
 
 ## Hosting (Netlify)

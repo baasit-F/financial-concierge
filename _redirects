@@ -7,6 +7,7 @@
 /life-insurance-calculator  /life-insurance-calculator.html  200
 /retirement-calculator      /retirement-calculator.html      200
 /thank-you                  /thank-you.html                  200
+/privacy                    /privacy.html                    200
 
 # Old links. Anchors such as /#calculator are handled by a small script in index.html,
 # because browsers don't send the #part to the server.

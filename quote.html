@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Get a Free Quote | Benjamin Prybutok</title>
-  <meta name="description" content="Request a free, no-obligation insurance quote from Benjamin Prybutok.">
+  <title>Discover Your Options | Living Insurance by Benjamin Prybutok</title>
+  <meta name="description" content="Four quick questions to explore what matters most to you, with an optional conversation with Benjamin Prybutok.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Zilla+Slab:ital,wght@1,700&display=swap" rel="stylesheet">
@@ -15,18 +15,19 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="/" class="brand">
-        <span class="brand-mark" aria-hidden="true">B</span>
+        <span class="brand-mark" aria-hidden="true">L</span>
         <span class="brand-text">
-          <strong>Benjamin Prybutok</strong>
-          <small>Insurance Advisor &amp; Finance Professional<br>Since 1984</small>
+          <strong>Living Insurance</strong>
+          <small>by Benjamin Prybutok<br>Since 1984</small>
         </span>
       </a>
       <nav class="site-nav" aria-label="Main">
-        <a href="/coverage">Coverage</a>
-        <a href="/calculators">Calculators</a>
+        <a href="/coverage"><span class="nav-full">Protect Your Future</span><span class="nav-short" aria-hidden="true">Coverage</span></a>
+        <a href="/living-benefits"><span class="nav-full">Protection While You&rsquo;re Living</span><span class="nav-short" aria-hidden="true">Living Benefits</span></a>
+        <a href="/calculators"><span class="nav-full">Discovery Tools</span><span class="nav-short" aria-hidden="true">Tools</span></a>
         <a href="/about">Meet Ben</a>
       </nav>
-      <a href="/quote" class="btn btn-primary btn-small header-cta" aria-current="page">Get a Free Quote</a>
+      <a href="/quote" class="btn btn-primary btn-small header-cta" aria-current="page"><span class="nav-full">Discover Your Options</span><span class="nav-short" aria-hidden="true">Your Options</span></a>
     </div>
   </header>
 
@@ -34,46 +35,101 @@
     <section class="section quote-page">
       <div class="container quote-grid">
         <div class="quote-intro">
-          <span class="kicker">Free quote</span>
-          <h1>Talk to Ben about your coverage.</h1>
-          <p class="lead">Tell Ben what you'd like to protect and how to reach you. He shops top-rated carriers to find coverage that fits your budget, at no cost to you.</p>
+          <span class="kicker">Discover your options</span>
+          <h1>What matters most to you?</h1>
+          <p class="lead">Four quick questions help you think through what you&rsquo;d like life insurance to do for you. There&rsquo;s no sales pitch, and you don&rsquo;t need to share contact details to see your summary.</p>
           <ul class="hero-points">
-            <li>Free quote, no pressure</li>
-            <li>Personal service from a real person</li>
-            <li>42 years of experience</li>
+            <li>About a minute, four questions</li>
+            <li>No medical or health questions</li>
+            <li>Talking with Ben afterwards is optional</li>
           </ul>
         </div>
-        <!-- ===== 2-STEP QUOTE FORM — emailed via FormSubmit (see README) ===== -->
+        <!-- ===== DISCOVERY QUESTIONS + OPTIONAL CONTACT — emailed via FormSubmit (see README) ===== -->
         <div class="quote-card" id="quote">
           <div class="quote-head">
-            <h2>Get your free quote</h2>
-            <p>Takes less than 60 seconds.</p>
+            <h2>Living Insurance Discovery</h2>
+            <p class="discovery-status" aria-live="polite">Question 1 of 4</p>
             <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
           </div>
 
           <form id="quote-form" action="https://formsubmit.co/Bpryb718@outlook.com" method="POST" novalidate>
-            <input type="hidden" name="_subject" value="New quote request from website">
+            <input type="hidden" name="_subject" value="New Living Insurance discovery request from website">
             <input type="hidden" name="_template" value="table">
             <input type="hidden" name="_captcha" value="false">
             <input type="hidden" name="_next" value="">
             <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <input type="hidden" name="Interested In" id="interest-field" value="">
+            <input type="hidden" name="Estimated Coverage Need" id="estimate-field" value="">
 
-            <!-- Step 1 -->
             <fieldset class="step is-active" data-step="1">
-              <legend>What would you like to protect?</legend>
-              <div class="choice-grid">
-                <label class="choice"><input type="radio" name="Interested In" value="Life Insurance for my family" required><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="6" r="2.6"/><circle cx="16.5" cy="7" r="2.2"/><path d="M3.5 20v-4.5A4.5 4.5 0 0 1 8 11a4.5 4.5 0 0 1 4.5 4.5V20"/><path d="M13 13.2A3.8 3.8 0 0 1 20.3 15V20"/></svg>My family</span></label>
-                <label class="choice"><input type="radio" name="Interested In" value="Group Health Benefits for my business"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="11" height="18" rx="1"/><path d="M15 9h5v12h-5M8 7h3M8 11h3M8 15h3M3 21h18"/></svg>My employees</span></label>
-                <label class="choice"><input type="radio" name="Interested In" value="Long-Term Care"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.3-8.6-8.8C2.3 8 4.3 5 7.4 5c2 0 3.6 1.2 4.6 2.8C13 6.2 14.6 5 16.6 5c3.1 0 5.1 3 4 6.2C19 15.7 12 20 12 20z"/><path d="M8 12h2.5l1.2-2.2 1.6 4 1.2-1.8H16"/></svg>My retirement &amp; care</span></label>
-                <label class="choice"><input type="radio" name="Interested In" value="Business / Key-Person Life Insurance"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12.5h18M11 12v2h2v-2"/></svg>My business</span></label>
+              <legend><span class="step-count">Question 1 of 4</span>What matters most to you right now?</legend>
+              <div class="pick-list">
+                <label class="pick"><input type="radio" name="What Matters Most" value="Protecting my family"><span>Protecting my family</span></label>
+                <label class="pick"><input type="radio" name="What Matters Most" value="Protecting myself against serious illness"><span>Protecting myself against serious illness</span></label>
+                <label class="pick"><input type="radio" name="What Matters Most" value="Building financial security"><span>Building financial security</span></label>
+                <label class="pick"><input type="radio" name="What Matters Most" value="Creating generational wealth"><span>Creating generational wealth</span></label>
+                <label class="pick"><input type="radio" name="What Matters Most" value="Protecting my business"><span>Protecting my business</span></label>
               </div>
               <p class="step-error" role="alert"></p>
-              <button type="button" class="btn btn-primary btn-block btn-lg" data-next>Continue</button>
+              <div class="step-nav">
+                <button type="button" class="btn btn-primary btn-lg" data-next>Continue</button>
+              </div>
+            </fieldset>
+            <fieldset class="step" data-step="2">
+              <legend><span class="step-count">Question 2 of 4</span>Which best describes your stage of life?</legend>
+              <div class="pick-list">
+                <label class="pick"><input type="radio" name="Stage of Life" value="Starting my career"><span>Starting my career</span></label>
+                <label class="pick"><input type="radio" name="Stage of Life" value="Building a family"><span>Building a family</span></label>
+                <label class="pick"><input type="radio" name="Stage of Life" value="Established in my career"><span>Established in my career</span></label>
+                <label class="pick"><input type="radio" name="Stage of Life" value="Approaching retirement"><span>Approaching retirement</span></label>
+                <label class="pick"><input type="radio" name="Stage of Life" value="Retired"><span>Retired</span></label>
+              </div>
+              <p class="step-error" role="alert"></p>
+              <div class="step-nav">
+                <button type="button" class="btn btn-primary btn-lg" data-next>Continue</button>
+                <button type="button" class="link-back" data-back>← Back</button>
+              </div>
+            </fieldset>
+            <fieldset class="step" data-step="3">
+              <legend><span class="step-count">Question 3 of 4</span>Do you currently own life insurance?</legend>
+              <div class="pick-list">
+                <label class="pick"><input type="radio" name="Current Life Insurance" value="Yes, through my employer"><span>Yes, through my employer</span></label>
+                <label class="pick"><input type="radio" name="Current Life Insurance" value="Yes, an individual policy"><span>Yes, an individual policy</span></label>
+                <label class="pick"><input type="radio" name="Current Life Insurance" value="Both"><span>Both</span></label>
+                <label class="pick"><input type="radio" name="Current Life Insurance" value="No"><span>No</span></label>
+                <label class="pick"><input type="radio" name="Current Life Insurance" value="I&rsquo;m not sure"><span>I&rsquo;m not sure</span></label>
+              </div>
+              <p class="step-error" role="alert"></p>
+              <div class="step-nav">
+                <button type="button" class="btn btn-primary btn-lg" data-next>Continue</button>
+                <button type="button" class="link-back" data-back>← Back</button>
+              </div>
+            </fieldset>
+            <fieldset class="step" data-step="4">
+              <legend><span class="step-count">Question 4 of 4</span>What is your greatest financial concern?</legend>
+              <div class="pick-list">
+                <label class="pick"><input type="radio" name="Greatest Concern" value="My family&rsquo;s financial security"><span>My family&rsquo;s financial security</span></label>
+                <label class="pick"><input type="radio" name="Greatest Concern" value="Unexpected illness or care costs"><span>Unexpected illness or care costs</span></label>
+                <label class="pick"><input type="radio" name="Greatest Concern" value="Retirement income"><span>Retirement income</span></label>
+                <label class="pick"><input type="radio" name="Greatest Concern" value="Leaving a meaningful legacy"><span>Leaving a meaningful legacy</span></label>
+                <label class="pick"><input type="radio" name="Greatest Concern" value="Understanding my options"><span>Understanding my options</span></label>
+              </div>
+              <p class="step-error" role="alert"></p>
+              <div class="step-nav">
+                <button type="button" class="btn btn-primary btn-lg" data-next>See My Results</button>
+                <button type="button" class="link-back" data-back>← Back</button>
+              </div>
             </fieldset>
 
-            <!-- Step 2 -->
-            <fieldset class="step" data-step="2">
-              <legend>Where should Ben send your quote?</legend>
+            <!-- Summary + optional contact -->
+            <fieldset class="step" data-step="5" id="contact">
+              <legend class="summary-title">Your priorities. Your future.</legend>
+              <div class="summary-box">
+                <p>Here&rsquo;s what you told us. These are areas you may want to explore. It is not a recommendation.</p>
+                <dl class="summary-list"></dl>
+              </div>
+              <p class="summary-next">Want to talk it through? Ben can walk you through options that fit these priorities. Leave your details below, or <button type="button" class="link-inline" data-restart>start over</button>.</p>
+
               <div class="field-row">
                 <div class="field">
                   <label for="first-name">First name</label>
@@ -84,30 +140,91 @@
                   <input id="last-name" name="Last Name" type="text" autocomplete="family-name" required>
                 </div>
               </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="state">State</label>
+                  <select id="state" name="State" autocomplete="address-level1" required>
+                  <option value="">Choose…</option>
+                  <option>AL</option>
+                  <option>AK</option>
+                  <option>AZ</option>
+                  <option>AR</option>
+                  <option>CA</option>
+                  <option>CO</option>
+                  <option>CT</option>
+                  <option>DE</option>
+                  <option>DC</option>
+                  <option>FL</option>
+                  <option>GA</option>
+                  <option>HI</option>
+                  <option>ID</option>
+                  <option>IL</option>
+                  <option>IN</option>
+                  <option>IA</option>
+                  <option>KS</option>
+                  <option>KY</option>
+                  <option>LA</option>
+                  <option>ME</option>
+                  <option>MD</option>
+                  <option>MA</option>
+                  <option>MI</option>
+                  <option>MN</option>
+                  <option>MS</option>
+                  <option>MO</option>
+                  <option>MT</option>
+                  <option>NE</option>
+                  <option>NV</option>
+                  <option>NH</option>
+                  <option>NJ</option>
+                  <option>NM</option>
+                  <option>NY</option>
+                  <option>NC</option>
+                  <option>ND</option>
+                  <option>OH</option>
+                  <option>OK</option>
+                  <option>OR</option>
+                  <option>PA</option>
+                  <option>RI</option>
+                  <option>SC</option>
+                  <option>SD</option>
+                  <option>TN</option>
+                  <option>TX</option>
+                  <option>UT</option>
+                  <option>VT</option>
+                  <option>VA</option>
+                  <option>WA</option>
+                  <option>WV</option>
+                  <option>WI</option>
+                  <option>WY</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="contact-method">Best way to reach you</label>
+                  <select id="contact-method" name="Preferred Contact Method">
+                    <option>Email</option>
+                    <option>Phone</option>
+                  </select>
+                </div>
+              </div>
               <div class="field">
                 <label for="email">Email</label>
                 <input id="email" name="email" type="email" autocomplete="email" required>
               </div>
               <div class="field">
-                <label for="phone">Phone</label>
-                <input id="phone" name="Phone" type="tel" autocomplete="tel" required>
+                <label for="phone">Phone <span class="optional" id="phone-optional">(optional)</span></label>
+                <input id="phone" name="Phone" type="tel" autocomplete="tel">
               </div>
-              <div class="field">
-                <label for="contact-time">Best time to call <span class="optional">(optional)</span></label>
-                <select id="contact-time" name="Best Time to Contact">
-                  <option value="">Any time</option>
-                  <option>Morning</option>
-                  <option>Afternoon</option>
-                  <option>Evening</option>
-                </select>
-              </div>
-              <input type="hidden" name="Estimated Coverage Need" id="estimate-field" value="">
+              <!-- COMPLIANCE: consent wording needs compliance approval before launch -->
+              <label class="consent">
+                <input type="checkbox" id="consent" name="Consent to Contact" value="Yes: may contact me about this request by the method I chose">
+                <span>Benjamin Prybutok may contact me about this request by the method I chose. I&rsquo;m not obligated to buy anything. See the <a href="/privacy">privacy notice</a>.</span>
+              </label>
               <p class="step-error" role="alert"></p>
-              <button type="submit" class="btn btn-primary btn-block btn-lg">Get My Free Quote</button>
+              <button type="submit" class="btn btn-primary btn-block btn-lg">Request a Conversation with Ben</button>
               <button type="button" class="link-back" data-back>← Back</button>
             </fieldset>
 
-            <p class="form-note"><svg class="ico ico-inline" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Your information is private and never sold.</p>
+            <p class="form-note"><svg class="ico ico-inline" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Your answers are only sent if you request a conversation, and are never sold.</p>
           </form>
         </div>
       </div>
@@ -118,8 +235,12 @@
         <div class="faq faq-page">
           <h2>Good to know</h2>
           <details>
-            <summary>Does it cost anything to get a quote?</summary>
-            <p>No. Quotes and consultations are 100% free with no obligation.</p>
+            <summary>Does it cost anything to talk with Ben?</summary>
+            <p>No. Conversations and quotes are free, with no obligation.</p>
+          </details>
+          <details>
+            <summary>Is my summary a recommendation?</summary>
+            <p>No. It simply reflects your answers. Any coverage decision depends on a conversation with a licensed professional, underwriting and carrier approval.</p>
           </details>
         </div>
       </div>
@@ -129,21 +250,23 @@
   <footer class="site-footer site-footer-mini">
     <div class="container footer-mini">
       <div>
-        <p class="footer-brand">Benjamin Prybutok</p>
+        <p class="footer-brand">Living Insurance <span>by Benjamin Prybutok</span></p>
         <p>Insurance Advisor &amp; Finance Professional since 1984<br>CLTC, LUTCF · MDRT Life &amp; Qualifying Member</p>
       </div>
       <nav class="footer-links" aria-label="Footer">
-        <a href="/coverage">Coverage</a>
-        <a href="/living-benefits">Living Benefits</a>
-        <a href="/calculators">Calculators</a>
+        <a href="/coverage">Protect Your Future</a>
+        <a href="/living-benefits">Protection While You&rsquo;re Living</a>
+        <a href="/calculators">Discovery Tools</a>
         <a href="/about">Meet Ben</a>
-        <a href="/quote">Get a Free Quote</a>
+        <a href="/quote">Discover Your Options</a>
+        <a href="/privacy">Privacy</a>
       </nav>
       <p class="footer-contact"><a href="mailto:Bpryb718@outlook.com">Bpryb718@outlook.com</a><a href="" data-phone hidden></a></p>
     </div>
     <div class="container disclosures">
       <!-- COMPLIANCE: have your broker-dealer / carrier compliance department review and replace this text before launch -->
       <p><sup>*</sup>Insurance products are offered through [Agency / Carrier Name]. Securities and investment advisory services, where applicable, are offered through [Broker-Dealer / RIA Name], Member FINRA/SIPC. [Agency Name] is not affiliated with [Broker-Dealer Name]. Not all products are available in all states. Licensed in [States].</p>
+      <p>&ldquo;Living Insurance&rdquo; is the name of Benjamin Prybutok&rsquo;s educational approach to life insurance. It is not a separate type of insurance, an insurance company or a specific policy. Products are identified by their actual names, such as term or permanent life insurance.</p>
       <p>This website is for informational purposes only and is not an offer to sell or a solicitation of an offer to buy any insurance or investment product. Premiums, coverage and eligibility depend on underwriting and carrier approval. Guarantees are based on the claims-paying ability of the issuing insurance company. MDRT membership is not an endorsement of any individual's services. The MDRT name and logos are trademarks of the Million Dollar Round Table.</p>
       <p>&copy; <span id="year">2026</span> Benjamin Prybutok. All rights reserved.</p>
     </div>
@@ -157,7 +280,7 @@
   <section class="chat-panel" id="chat-panel" aria-label="Chat assistant" hidden>
     <header class="chat-head">
       <div class="chat-avatar">B</div>
-      <div><strong>Ben's Assistant</strong><small>Answers about coverage, quotes &amp; calculators</small></div>
+      <div><strong>Your Living Insurance Guide</strong><small>General answers about coverage &amp; tools</small></div>
       <button class="chat-close" aria-label="Close chat"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </header>
     <div class="chat-log" role="log" aria-live="polite"></div>

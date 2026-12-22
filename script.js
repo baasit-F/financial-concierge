@@ -23,60 +23,108 @@ if (SITE.hasPhone) {
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// ===== 2-step quote form (/quote page) =====
+// ===== Discovery questions + optional contact (/quote page) =====
 const form = document.getElementById("quote-form");
 if (form) {
   // Redirect target for the non-AJAX fallback post
   form.querySelector('input[name="_next"]').value = new URL("thank-you.html", window.location.href).href;
-  const steps = form.querySelectorAll(".step");
+  const steps = [...form.querySelectorAll(".step")];
+  const LAST = steps.length; // summary + contact step
   const bar = document.querySelector(".progress-bar");
+  const status = document.querySelector(".discovery-status");
   const submitBtn = form.querySelector('button[type="submit"]');
+  const summary = form.querySelector(".summary-list");
+  const interestField = document.getElementById("interest-field");
+  const estimateField = document.getElementById("estimate-field");
+  let current = 1;
 
-  function showStep(n) {
-    steps.forEach((s) => s.classList.toggle("is-active", s.dataset.step === String(n)));
-    bar.style.width = n === 1 ? "50%" : "90%";
+  function renderSummary() {
+    const rows = [];
+    steps.slice(0, LAST - 1).forEach((s) => {
+      const picked = s.querySelector("input:checked");
+      if (picked) rows.push([s.querySelector("legend").lastChild.textContent.trim(), picked.value]);
+    });
+    if (interestField.value) rows.push(["You were looking at", interestField.value]);
+    if (estimateField.value) rows.push(["Your estimate", estimateField.value]);
+    summary.replaceChildren(...rows.flatMap(([q, a]) => {
+      const dt = document.createElement("dt"); dt.textContent = q;
+      const dd = document.createElement("dd"); dd.textContent = a;
+      return [dt, dd];
+    }));
+    summary.closest(".summary-box").hidden = rows.length === 0;
   }
 
-  form.querySelector("[data-next]").addEventListener("click", () => {
-    const err = steps[0].querySelector(".step-error");
-    if (!form.querySelector('input[name="Interested In"]:checked')) {
-      err.textContent = "Please choose an option to continue.";
-      return;
+  function showStep(n, focus = true) {
+    current = n;
+    steps.forEach((s) => s.classList.toggle("is-active", s.dataset.step === String(n)));
+    const answered = n === LAST;
+    bar.style.width = answered ? "100%" : `${(n / (LAST - 1)) * 100}%`;
+    status.textContent = answered ? "Your summary" : `Question ${n} of ${LAST - 1}`;
+    if (answered) renderSummary();
+    if (focus) {
+      const target = answered ? document.getElementById("first-name") : steps[n - 1].querySelector("input");
+      target && target.focus({ preventScroll: true });
     }
-    err.textContent = "";
-    showStep(2);
-    document.getElementById("first-name").focus({ preventScroll: true });
+  }
+
+  steps.forEach((s, i) => {
+    const next = s.querySelector("[data-next]");
+    if (next) next.addEventListener("click", () => {
+      const err = s.querySelector(".step-error");
+      if (!s.querySelector("input:checked")) { err.textContent = "Please choose an answer to continue."; return; }
+      err.textContent = "";
+      showStep(i + 2);
+    });
+    const back = s.querySelector("[data-back]");
+    if (back) back.addEventListener("click", () => showStep(i));
+    // Picking an answer moves on to the next question
+    s.querySelectorAll('input[type="radio"]').forEach((r) =>
+      r.addEventListener("change", () => setTimeout(() => next && next.click(), 220))
+    );
   });
-  // Picking a tile moves straight to step 2
-  form.querySelectorAll('input[name="Interested In"]').forEach((r) =>
-    r.addEventListener("change", () => setTimeout(() => form.querySelector("[data-next]").click(), 200))
-  );
-  form.querySelector("[data-back]").addEventListener("click", () => showStep(1));
+  form.querySelector("[data-restart]").addEventListener("click", () => {
+    steps.forEach((s) => s.querySelectorAll('input[type="radio"]').forEach((r) => (r.checked = false)));
+    showStep(1);
+  });
+
+  const method = document.getElementById("contact-method");
+  const phone = document.getElementById("phone");
+  method.addEventListener("change", () => {
+    phone.required = method.value === "Phone";
+    document.getElementById("phone-optional").hidden = phone.required;
+  });
 
   function validateContact() {
     let ok = true;
-    steps[1].querySelectorAll("[required]").forEach((input) => {
+    steps[LAST - 1].querySelectorAll("input[required], select[required]").forEach((input) => {
       let valid = input.value.trim() !== "";
       if (valid && input.type === "email") valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value);
-      if (valid && input.type === "tel") valid = input.value.replace(/\D/g, "").length >= 10;
       input.closest(".field").classList.toggle("invalid", !valid);
       if (!valid) ok = false;
     });
+    if (phone.value.trim() && phone.value.replace(/\D/g, "").length < 10) {
+      phone.closest(".field").classList.add("invalid"); ok = false;
+    }
     return ok;
   }
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const err = steps[1].querySelector(".step-error");
+    const err = steps[LAST - 1].querySelector(".step-error");
     err.textContent = "";
     if (!validateContact()) {
-      err.textContent = "Please enter your name, a valid email and a phone number.";
+      err.textContent = phone.required
+        ? "Please enter your name, state, a valid email and a phone number."
+        : "Please enter your name, state and a valid email.";
+      return;
+    }
+    if (!document.getElementById("consent").checked) {
+      err.textContent = "Please check the box so Ben has your permission to contact you.";
       return;
     }
 
     submitBtn.disabled = true;
     submitBtn.textContent = "Sending…";
-    bar.style.width = "100%";
 
     try {
       const res = await fetch(`https://formsubmit.co/ajax/${SITE.leadEmail}`, {
@@ -93,12 +141,12 @@ if (form) {
     }
   });
 
-  // Coming from a calculator or coverage page: /quote?interest=...&estimate=...
+  // Coming from a calculator, coverage page or the assistant: /quote?interest=...&estimate=...
+  // Those visitors already know what they want, so go straight to the summary and contact step.
+  // /quote#contact ("Talk to Ben") does the same.
   const params = new URLSearchParams(location.search);
-  if (params.get("estimate")) document.getElementById("estimate-field").value = params.get("estimate");
-  const interest = params.get("interest");
-  if (interest) {
-    const radio = [...form.querySelectorAll('input[name="Interested In"]')].find((r) => r.value === interest);
-    if (radio) { radio.checked = true; showStep(2); }
-  }
+  if (params.get("estimate")) estimateField.value = params.get("estimate");
+  if (params.get("interest")) interestField.value = params.get("interest");
+  if (interestField.value || estimateField.value || location.hash === "#contact") showStep(LAST, false);
+  else showStep(1, false);
 }

@@ -17,7 +17,8 @@
     ["Long-term care", "ltc"],
     ["Estimate my coverage", "calc"],
     ["Retirement income gap", "retire"],
-    ["Get a free quote", "quote"],
+    ["Discover your options", "discover"],
+    ["Talk to Ben", "quote"],
   ];
 
   const TOPICS = {
@@ -202,7 +203,7 @@
   function goToQuote(interest, estimate) {
     const params = new URLSearchParams({ interest });
     if (estimate) params.set("estimate", estimate);
-    say("Taking you to the quote form. Your choice is already filled in, so it only takes a minute.");
+    say("Taking you to a short contact form. Your choice is already filled in, so it only takes a minute.");
     setChips([]);
     setTimeout(() => (location.href = "/quote?" + params.toString()), 900);
   }
@@ -225,6 +226,10 @@
     switch (action) {
       case "calc": return startCalc();
       case "quote": return startQuote();
+      case "discover":
+        say("Taking you to four quick questions about what matters most to you.");
+        setChips([]);
+        return setTimeout(() => (location.href = "/quote"), 900);
       case "quote-group": return startQuote("Group Health Benefits for my business");
       case "quote-ltc": return startQuote("Long-Term Care");
       case "quote-family": return startQuote("Life Insurance for my family");
@@ -272,7 +277,7 @@
     if (open && !started) {
       started = true;
       botSay(
-        ["Hi! I'm Ben's assistant. I can explain your coverage options, estimate how much life insurance you need, or get your free quote started.", "<small>I share general information only, not personalized advice.</small>"],
+        ["Hi! I'm your Living Insurance guide. I can explain coverage options and living benefits, estimate how much life insurance you need, or help you start a conversation with Ben.", "<small>I share general information only, not personalized advice.</small>"],
         MAIN_MENU
       );
     }
