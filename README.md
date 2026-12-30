@@ -54,7 +54,7 @@ Optional: after activating, FormSubmit gives you a random alias (e.g. `https://f
   - `assets/mdrt/mdrt-qualifying-member.png`
 
   Follow MDRT's logo usage guidelines (correct year, no alterations).
-- [ ] **Optional photos** — the coverage cards show colored panels until photos are added. Drop licensed photos into `assets/img/` named `product-life.jpg`, `product-group.jpg`, `product-ltc.jpg` and `product-business.jpg` (landscape, ~1200px wide).
+- [x] **Coverage photos** — `assets/img/product-life.jpg`, `product-group.jpg`, `product-ltc.jpg` and `product-business.jpg` are free photos from Unsplash (Unsplash License: free for commercial use, no attribution required), cropped to 960×600. Sources: life `photo-1609220136736-443140cffec6`, group `photo-1522202176988-66273c2fd55f`, long-term care `photo-1576765608535-5f04d1e3f289`, business `photo-1600880292203-757bb62b4baf` (each at https://images.unsplash.com/<id>). Replace with your own photos any time using the same file names.
 - [ ] **License info** — add state license numbers if desired.
 - [ ] **Living Insurance brand** (from the working binder) — trademark, domain and trade-name clearance for "Living Insurance"; owner and compliance approval of the new homepage copy, navigation labels, consent wording (`quote.html`) and privacy notice (`privacy.html`).
 - [ ] **Not built yet, waiting on approval** — Longevity Center, Longevity Quotient assessment, John Hancock Vitality page (the "up to 25%" savings claim needs current carrier-approved wording), and the PAY funding-strategy content. Server-side lead handling (validation, rate limiting, CRM routing) would need a backend; the site currently emails leads via FormSubmit.
