@@ -48,7 +48,7 @@ Optional: after activating, FormSubmit gives you a random alias (e.g. `https://f
 ## Still to do before launch
 
 - [ ] **Phone number** — no number is shown anywhere until one is confirmed. When the advertising number is ready, set `phone` at the top of `script.js` (e.g. `"7185551234"`). The number then appears in the footer, the chat assistant and the printed calculator worksheets.
-- [ ] **Headshot** — clean it up with an AI tool (background removal, lighting, blemishes) and save as `assets/img/headshot.jpg` (portrait, ~800×1000px, face in the upper third). It appears on the home page and the Meet Ben page. Until then a "BP" monogram shows.
+- [x] **Headshot** — added as `assets/img/headshot.jpg` (480×600, cropped from the photo Ben supplied). The source photo is small, so swap in a larger original (~800×1000px or more) when one is available for a sharper image.
 - [ ] **MDRT logos** — download the official Life Member and Qualifying Member logos from the MDRT member portal (mdrt.org → Membership → Logos/Brand resources) and save as:
   - `assets/mdrt/mdrt-life-member.png`
   - `assets/mdrt/mdrt-qualifying-member.png`
