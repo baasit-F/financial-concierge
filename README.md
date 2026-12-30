@@ -47,7 +47,7 @@ Optional: after activating, FormSubmit gives you a random alias (e.g. `https://f
 
 ## Still to do before launch
 
-- [ ] **Phone number** — no number is shown anywhere until one is confirmed. When the advertising number is ready, set `phone` at the top of `script.js` (e.g. `"7185551234"`). The number then appears in the footer, the chat assistant and the printed calculator worksheets.
+- [x] **Phone number** — the office line (856) 678-4430 (voice only) is set in `script.js` and shows in the footer, the chat assistant and the printed worksheets. Ben's signature also lists a cell (856-701-9195, no texts), a text-only line (856-372-1909) and a fax (1-856-581-8939), which aren't on the site.
 - [x] **Headshot** — added as `assets/img/headshot.jpg` (480×600, cropped from the photo Ben supplied). The source photo is small, so swap in a larger original (~800×1000px or more) when one is available for a sharper image.
 - [ ] **MDRT logos** — download the official Life Member and Qualifying Member logos from the MDRT member portal (mdrt.org → Membership → Logos/Brand resources) and save as:
   - `assets/mdrt/mdrt-life-member.png`

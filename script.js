@@ -2,7 +2,7 @@
 const SITE = {
   // Dedicated advertising phone number. Leave empty until it's confirmed:
   // phone links stay hidden until a real 10-digit number is set here (e.g. "7185551234").
-  phone: "",
+  phone: "8566784430", // office line (voice only), from Ben's email signature
   // Where quote requests are emailed (via FormSubmit.co)
   leadEmail: "Bpryb718@outlook.com",
 };
